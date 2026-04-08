@@ -110,7 +110,7 @@ export default function TrackSelector() {
       {selected && (
         <div className="mt-8 text-center">
           <a
-            href="#setup"
+            href={`#setup-${selected}`}
             className="inline-block rounded-full bg-warm-white px-7 py-3 text-sm font-medium text-background transition hover:bg-foreground"
           >
             Set up {tracks.find((t) => t.id === selected)?.title} →

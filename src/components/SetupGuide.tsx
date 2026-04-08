@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 function CopyButton({ text }: { text: string }) {
   const [copied, setCopied] = useState(false);
@@ -224,6 +224,20 @@ mkdir name              Create folder`}
 export default function SetupGuide() {
   const [activeTab, setActiveTab] = useState("a");
   const active = tabs.find((t) => t.id === activeTab)!;
+
+  useEffect(() => {
+    const handleHash = () => {
+      const hash = window.location.hash;
+      const match = hash.match(/^#setup-(a|b|c)$/);
+      if (match) {
+        setActiveTab(match[1]);
+        document.getElementById("setup")?.scrollIntoView({ behavior: "smooth" });
+      }
+    };
+    handleHash();
+    window.addEventListener("hashchange", handleHash);
+    return () => window.removeEventListener("hashchange", handleHash);
+  }, []);
 
   return (
     <section id="setup" className="mx-auto max-w-5xl scroll-mt-20 px-6 py-24">
