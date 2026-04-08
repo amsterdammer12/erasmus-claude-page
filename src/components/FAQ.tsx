@@ -45,72 +45,61 @@ export default function FAQ() {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <section id="faq" className="mx-auto max-w-5xl scroll-mt-20 px-6 py-20">
-      <h2 className="mb-2 text-3xl font-bold">FAQ</h2>
-      <p className="mb-10 text-muted">Quick answers to common questions.</p>
+    <section id="faq" className="mx-auto max-w-5xl scroll-mt-20 px-6 py-24">
+      <h2 className="mb-3 font-serif text-3xl font-semibold">FAQ</h2>
+      <p className="mb-12 text-muted">Quick answers to common questions.</p>
 
       <div className="space-y-2">
         {faqs.map((faq, i) => (
           <button
             key={i}
             onClick={() => setOpen(open === i ? null : i)}
-            className="w-full rounded-xl border border-border bg-card p-5 text-left transition-colors hover:border-muted"
+            className="w-full rounded-xl border border-border bg-card p-5 text-left transition hover:border-muted/50"
           >
             <div className="flex items-center justify-between gap-4">
-              <span className="font-semibold">{faq.q}</span>
-              <span className="shrink-0 text-muted">
-                {open === i ? "−" : "+"}
-              </span>
+              <span className="font-medium">{faq.q}</span>
+              <svg
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                className={`shrink-0 text-muted transition-transform ${open === i ? "rotate-45" : ""}`}
+              >
+                <path d="M8 3v10M3 8h10" />
+              </svg>
             </div>
             {open === i && (
-              <p className="mt-3 text-sm text-muted">{faq.a}</p>
+              <p className="mt-3 text-sm leading-relaxed text-muted">{faq.a}</p>
             )}
           </button>
         ))}
       </div>
 
       {/* Troubleshooting */}
-      <div className="mt-12">
-        <h3 className="mb-6 text-xl font-bold">Troubleshooting</h3>
-        <div className="overflow-x-auto rounded-xl border border-border">
+      <div className="mt-16">
+        <h3 className="mb-6 font-serif text-xl font-semibold">Troubleshooting</h3>
+        <div className="overflow-hidden rounded-2xl border border-border">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-border bg-card">
-                <th className="p-4 text-left font-semibold">Problem</th>
-                <th className="p-4 text-left font-semibold">Fix</th>
+                <th className="p-5 text-left font-medium text-muted">Problem</th>
+                <th className="p-5 text-left font-medium text-muted">Fix</th>
               </tr>
             </thead>
             <tbody>
               {[
-                [
-                  '"command not found: node"',
-                  "Install from nodejs.org",
-                ],
-                [
-                  '"command not found: git"',
-                  "macOS: xcode-select --install. Windows: git-scm.com",
-                ],
-                [
-                  '"command not found: claude"',
-                  "Close + reopen terminal. Re-run install command.",
-                ],
+                ['"command not found: node"', "Install from nodejs.org"],
+                ['"command not found: git"', "macOS: xcode-select --install · Windows: git-scm.com"],
+                ['"command not found: claude"', "Close + reopen terminal. Re-run install command."],
                 ["Cursor won't open", "Re-download from cursor.com"],
-                [
-                  "App not showing at localhost:3000",
-                  "Is npm run dev running? Check terminal for errors.",
-                ],
+                ["App not showing at localhost:3000", "Is npm run dev running? Check terminal for errors."],
                 ['"I broke everything"', "git checkout ."],
-                [
-                  "API key not working",
-                  "Double-check you pasted it correctly. No extra spaces.",
-                ],
+                ["API key not working", "Double-check you pasted it correctly. No extra spaces."],
               ].map(([problem, fix], i) => (
-                <tr
-                  key={i}
-                  className="border-b border-border last:border-0"
-                >
-                  <td className="p-4 font-mono text-xs text-red">{problem}</td>
-                  <td className="p-4 text-muted">{fix}</td>
+                <tr key={i} className="border-b border-border last:border-0">
+                  <td className="p-5 font-mono text-xs text-red">{problem}</td>
+                  <td className="p-5 text-muted">{fix}</td>
                 </tr>
               ))}
             </tbody>

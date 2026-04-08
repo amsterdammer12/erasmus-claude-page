@@ -1,36 +1,43 @@
 export default function BeforeEvent() {
   return (
-    <section className="mx-auto max-w-5xl px-6 py-20">
-      <div className="rounded-xl border border-accent/30 bg-accent/5 p-8">
-        <h2 className="mb-2 text-2xl font-bold">Before the Event</h2>
-        <p className="mb-6 text-muted">
+    <section className="mx-auto max-w-5xl px-6 py-24">
+      <div className="rounded-2xl border border-accent/20 bg-accent/[0.03] p-10">
+        <h2 className="mb-3 font-serif text-2xl font-semibold">Before the Event</h2>
+        <p className="mb-8 text-muted">
           Do these two things before Thursday — it saves you 30+ minutes at the venue.
         </p>
         <div className="grid gap-6 md:grid-cols-2">
-          <div className="rounded-lg border border-border bg-card p-6">
-            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-accent/20 font-mono font-bold text-accent">
+          <div className="rounded-xl border border-border bg-card p-6">
+            <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-full bg-accent/15 text-sm font-semibold text-accent">
               1
             </div>
             <h3 className="mb-2 font-semibold">Redeem your API credits</h3>
-            <p className="text-sm text-muted">
-              Click the link you received from the organizers. This gives you free
-              access to Claude&apos;s AI, provided by Anthropic. No cost — credits are on us.
+            <p className="text-sm leading-relaxed text-muted">
+              Click the link below to claim your free credits, provided by Anthropic. No cost — credits are on us.
             </p>
+            <a
+              href="https://claude.com/offers?offer_code=1fc17585-ce5c-41e0-82b6-bf2dc00f0e6b"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-block rounded-full bg-accent px-5 py-2 text-sm font-medium text-white transition hover:bg-accent-light"
+            >
+              Redeem Credits
+            </a>
           </div>
-          <div className="rounded-lg border border-border bg-card p-6">
-            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-accent/20 font-mono font-bold text-accent">
+          <div className="rounded-xl border border-border bg-card p-6">
+            <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-full bg-accent/15 text-sm font-semibold text-accent">
               2
             </div>
             <h3 className="mb-2 font-semibold">Install your tools</h3>
-            <p className="text-sm text-muted">
+            <p className="text-sm leading-relaxed text-muted">
               Follow the setup guide for your chosen track below. Arriving with
               everything installed means you start building immediately.
             </p>
           </div>
         </div>
-        <p className="mt-6 text-sm text-muted">
+        <p className="mt-8 text-sm text-muted">
           Can&apos;t set up beforehand? No worries — mentors will help you during the first
-          30 minutes of the event.
+          30 minutes.
         </p>
       </div>
     </section>

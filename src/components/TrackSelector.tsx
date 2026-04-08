@@ -40,20 +40,20 @@ const tracks = [
 
 const colorMap = {
   green: {
-    border: "border-green",
-    bg: "bg-green/10",
+    border: "border-green/60",
+    bg: "bg-green/[0.06]",
     text: "text-green",
     dot: "bg-green",
   },
   yellow: {
-    border: "border-yellow",
-    bg: "bg-yellow/10",
+    border: "border-yellow/60",
+    bg: "bg-yellow/[0.06]",
     text: "text-yellow",
     dot: "bg-yellow",
   },
   red: {
-    border: "border-red",
-    bg: "bg-red/10",
+    border: "border-red/60",
+    bg: "bg-red/[0.06]",
     text: "text-red",
     dot: "bg-red",
   },
@@ -63,13 +63,13 @@ export default function TrackSelector() {
   const [selected, setSelected] = useState<string | null>(null);
 
   return (
-    <section id="tracks" className="mx-auto max-w-5xl scroll-mt-20 px-6 py-20">
-      <h2 className="mb-2 text-3xl font-bold">Pick Your Path</h2>
+    <section id="tracks" className="mx-auto max-w-5xl scroll-mt-20 px-6 py-24">
+      <h2 className="mb-3 font-serif text-3xl font-semibold">Pick Your Path</h2>
       <p className="mb-2 text-muted">
         All three tracks use the same AI, build the same kinds of projects, and are
-        equally valid. Your API credits are free.
+        equally valid. Credits are free.
       </p>
-      <p className="mb-10 text-sm text-accent">
+      <p className="mb-12 text-sm text-accent">
         Not sure? Start with Track A. You can always switch.
       </p>
 
@@ -81,26 +81,26 @@ export default function TrackSelector() {
             <button
               key={track.id}
               onClick={() => setSelected(track.id)}
-              className={`group cursor-pointer rounded-xl border-2 p-6 text-left transition-all ${
+              className={`group cursor-pointer rounded-2xl border p-7 text-left transition-all ${
                 active
                   ? `${c.border} ${c.bg}`
-                  : "border-border bg-card hover:border-muted"
+                  : "border-border bg-card hover:border-muted/50"
               }`}
             >
-              <div className="mb-3 flex items-center gap-2">
-                <span className={`h-3 w-3 rounded-full ${c.dot}`} />
-                <span className={`font-mono text-xs uppercase ${c.text}`}>
+              <div className="mb-4 flex items-center gap-2">
+                <span className={`h-2.5 w-2.5 rounded-full ${c.dot}`} />
+                <span className={`text-xs tracking-wider uppercase ${c.text}`}>
                   {track.label}
                 </span>
               </div>
-              <h3 className="text-xl font-bold">{track.title}</h3>
-              <p className="mb-3 text-sm text-muted">{track.subtitle}</p>
+              <h3 className="font-serif text-xl font-semibold">{track.title}</h3>
+              <p className="mb-4 text-sm text-muted">{track.subtitle}</p>
               <span
-                className={`mb-4 inline-block rounded-full px-3 py-1 text-xs font-medium ${c.bg} ${c.text}`}
+                className={`mb-5 inline-block rounded-full px-3 py-1 text-xs font-medium ${c.bg} ${c.text}`}
               >
                 {track.badge}
               </span>
-              <p className="mb-3 text-sm text-muted">{track.description}</p>
+              <p className="mb-4 text-sm leading-relaxed text-muted">{track.description}</p>
               <p className="text-sm font-medium">{track.forWho}</p>
             </button>
           );
@@ -108,10 +108,10 @@ export default function TrackSelector() {
       </div>
 
       {selected && (
-        <div className="mt-6 text-center">
+        <div className="mt-8 text-center">
           <a
             href="#setup"
-            className="inline-block rounded-lg bg-accent px-6 py-3 font-semibold text-black transition-colors hover:bg-accent/90"
+            className="inline-block rounded-full bg-warm-white px-7 py-3 text-sm font-medium text-background transition hover:bg-foreground"
           >
             Set up {tracks.find((t) => t.id === selected)?.title} →
           </a>

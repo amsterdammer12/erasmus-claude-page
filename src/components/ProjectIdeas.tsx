@@ -43,9 +43,9 @@ const ideas = [
 
 export default function ProjectIdeas() {
   return (
-    <section id="ideas" className="mx-auto max-w-5xl scroll-mt-20 px-6 py-20">
-      <h2 className="mb-2 text-3xl font-bold">Project Ideas</h2>
-      <p className="mb-10 text-muted">
+    <section id="ideas" className="mx-auto max-w-5xl scroll-mt-20 px-6 py-24">
+      <h2 className="mb-3 font-serif text-3xl font-semibold">Project Ideas</h2>
+      <p className="mb-12 text-muted">
         Pick one, build the core feature only. Or bring your own idea — just keep
         it to one feature.
       </p>
@@ -54,19 +54,18 @@ export default function ProjectIdeas() {
         {ideas.map((idea) => (
           <div
             key={idea.title}
-            className="rounded-xl border border-border bg-card p-5 transition-colors hover:border-muted"
+            className="rounded-2xl border border-border bg-card p-6 transition hover:border-muted/50 hover:bg-card-hover"
           >
-            <span className="mb-3 block text-3xl">{idea.emoji}</span>
-            <h3 className="mb-1 font-bold">{idea.title}</h3>
-            <p className="text-sm text-muted">{idea.feature}</p>
+            <span className="mb-4 block text-3xl">{idea.emoji}</span>
+            <h3 className="mb-1.5 font-semibold">{idea.title}</h3>
+            <p className="text-sm leading-relaxed text-muted">{idea.feature}</p>
           </div>
         ))}
       </div>
 
-      <div className="mt-8 rounded-lg border border-accent/30 bg-accent/5 p-4 text-center text-sm text-muted">
+      <div className="mt-10 rounded-xl border border-accent/20 bg-accent/[0.03] p-5 text-center text-sm text-muted">
         <strong className="text-foreground">Scope check:</strong> If you can&apos;t explain
-        your project in one sentence, it&apos;s too big. One feature, polished and
-        demo-ready.
+        your project in one sentence, it&apos;s too big.
       </div>
     </section>
   );

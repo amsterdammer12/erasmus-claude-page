@@ -3,8 +3,7 @@ const schedule = [
   { time: "13:15", event: "Welcome + quick intros", type: "normal" },
   {
     time: "13:30",
-    event:
-      "Setup session — mentors help beginners. If you're ready, grab space and start.",
+    event: "Setup session — mentors help beginners. If you're ready, grab space and start.",
     type: "normal",
   },
   { time: "14:00", event: "Team matching for solos", type: "normal" },
@@ -24,30 +23,31 @@ const schedule = [
 
 export default function Schedule() {
   return (
-    <section id="schedule" className="mx-auto max-w-5xl scroll-mt-20 px-6 py-20">
-      <h2 className="mb-2 text-3xl font-bold">Schedule — Thursday April 9</h2>
-      <p className="mb-10 text-muted">
+    <section id="schedule" className="mx-auto max-w-5xl scroll-mt-20 px-6 py-24">
+      <h2 className="mb-3 font-serif text-3xl font-semibold">Schedule</h2>
+      <p className="mb-4 text-sm text-muted">Thursday, April 9, 2026</p>
+      <p className="mb-12 text-muted">
         Building time: 14:30–17:30 (3 hours). Use them wisely.
       </p>
 
-      <div className="space-y-1">
+      <div className="overflow-hidden rounded-2xl border border-border">
         {schedule.map((item, i) => (
           <div
             key={i}
-            className={`flex items-start gap-4 rounded-lg p-4 transition-colors ${
+            className={`flex items-start gap-5 border-b border-border px-6 py-4 last:border-0 ${
               item.type === "highlight"
-                ? "border border-accent/30 bg-accent/5"
+                ? "bg-accent/[0.04]"
                 : item.type === "warning"
-                  ? "border border-yellow/30 bg-yellow/5"
-                  : "hover:bg-card"
+                  ? "bg-yellow/[0.04]"
+                  : "bg-card"
             }`}
           >
             <span
               className={`w-28 shrink-0 font-mono text-sm ${
                 item.type === "highlight"
-                  ? "font-bold text-accent"
+                  ? "font-semibold text-accent"
                   : item.type === "warning"
-                    ? "font-bold text-yellow"
+                    ? "font-semibold text-yellow"
                     : "text-muted"
               }`}
             >
@@ -55,12 +55,11 @@ export default function Schedule() {
             </span>
             <span
               className={
-                item.type === "highlight" || item.type === "warning"
-                  ? "font-semibold"
+                item.type !== "normal"
+                  ? "font-medium"
                   : "text-muted"
               }
             >
-              {item.type === "warning" && "⚠️ "}
               {item.event}
             </span>
           </div>

@@ -1,23 +1,27 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #0a0a0a;
-  --color-foreground: #ededed;
-  --color-muted: #888888;
-  --color-border: #262626;
-  --color-card: #141414;
-  --color-card-hover: #1a1a1a;
-  --color-green: #22c55e;
-  --color-green-dim: #16a34a;
-  --color-yellow: #eab308;
-  --color-yellow-dim: #ca8a04;
-  --color-red: #ef4444;
-  --color-red-dim: #dc2626;
-  --color-blue: #3b82f6;
-  --color-purple: #a855f7;
-  --color-accent: #f97316;
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: #1a1613;
+  --color-foreground: #f0ede8;
+  --color-muted: #9b958e;
+  --color-border: #302b26;
+  --color-card: #211e1a;
+  --color-card-hover: #29251f;
+  --color-green: #5cb38a;
+  --color-green-dim: #4a9e78;
+  --color-yellow: #d4a855;
+  --color-yellow-dim: #b8923e;
+  --color-red: #c46849;
+  --color-red-dim: #a8563a;
+  --color-blue: #6b8fc4;
+  --color-purple: #9b7ec8;
+  --color-accent: #c46849;
+  --color-accent-light: #d4795a;
+  --color-surface: #1e1b17;
+  --color-warm-white: #f5f0e8;
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  --font-mono: var(--font-mono);
 }
 
 * {
@@ -27,11 +31,15 @@
 body {
   background: var(--color-background);
   color: var(--color-foreground);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
   background: var(--color-accent);
-  color: #000;
+  color: #fff;
 }
 
 /* Scrollbar */
@@ -49,13 +57,25 @@ body {
 /* Code blocks */
 code {
   font-family: var(--font-mono);
-  background: var(--color-card);
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-size: 0.875em;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.85em;
 }
 
 pre code {
   background: none;
+  border: none;
   padding: 0;
+}
+
+/* Smooth transitions */
+a, button {
+  transition: all 0.3s ease;
+}
+
+/* Section dividers */
+section + section {
+  border-top: 1px solid var(--color-border);
 }

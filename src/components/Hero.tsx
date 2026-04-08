@@ -1,43 +1,43 @@
 export default function Hero() {
   return (
     <section className="relative flex min-h-[90vh] flex-col items-center justify-center px-6 pt-20 text-center">
-      {/* Glow effect */}
-      <div className="pointer-events-none absolute top-1/4 left-1/2 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-accent/10 blur-[120px]" />
+      {/* Warm glow */}
+      <div className="pointer-events-none absolute top-1/3 left-1/2 h-[600px] w-[600px] -translate-x-1/2 rounded-full bg-accent/8 blur-[150px]" />
 
-      <p className="mb-4 font-mono text-sm tracking-widest text-accent uppercase">
+      <p className="mb-6 text-sm tracking-[0.2em] text-accent uppercase">
         Erasmus AI Society × Anthropic
       </p>
-      <h1 className="max-w-3xl text-5xl font-bold leading-tight tracking-tight md:text-7xl">
+      <h1 className="max-w-3xl font-serif text-5xl font-semibold leading-[1.1] tracking-tight md:text-7xl">
         Claude Hackathon
       </h1>
-      <p className="mt-6 max-w-xl text-lg text-muted md:text-xl">
+      <p className="mt-8 max-w-lg text-lg leading-relaxed text-muted">
         Build something real in 3 hours. AI writes the code — you bring the idea.
       </p>
-      <div className="mt-4 flex flex-wrap items-center justify-center gap-4 font-mono text-sm text-muted">
+      <div className="mt-5 flex flex-wrap items-center justify-center gap-4 text-sm text-muted">
         <span>April 9, 2026</span>
-        <span className="text-border">|</span>
+        <span className="text-border">·</span>
         <span>13:00 – 20:00</span>
-        <span className="text-border">|</span>
+        <span className="text-border">·</span>
         <span>Erasmus University Rotterdam</span>
       </div>
-      <div className="mt-10 flex gap-4">
+      <div className="mt-12 flex gap-4">
         <a
           href="#tracks"
-          className="rounded-lg bg-accent px-6 py-3 font-semibold text-black transition-colors hover:bg-accent/90"
+          className="rounded-full bg-warm-white px-7 py-3 text-sm font-medium text-background transition hover:bg-foreground"
         >
           Choose Your Track
         </a>
         <a
           href="#setup"
-          className="rounded-lg border border-border px-6 py-3 font-semibold text-foreground transition-colors hover:border-muted"
+          className="rounded-full border border-border px-7 py-3 text-sm font-medium text-foreground transition hover:border-muted hover:bg-card"
         >
           Setup Guide
         </a>
       </div>
       {/* Scroll hint */}
-      <div className="absolute bottom-8 animate-bounce text-muted">
-        <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M12 5v14M5 12l7 7 7-7" />
+      <div className="absolute bottom-10 text-muted/50">
+        <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" className="animate-bounce">
+          <path d="M10 3v14M3 10l7 7 7-7" />
         </svg>
       </div>
     </section>
