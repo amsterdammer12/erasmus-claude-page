@@ -20,7 +20,7 @@ export default function Hero() {
         <span className="text-border">·</span>
         <span>Erasmus University Rotterdam</span>
       </div>
-      <div className="mt-12 flex gap-4">
+      <div className="mt-12 flex flex-wrap justify-center gap-4">
         <a
           href="#tracks"
           className="rounded-full bg-warm-white px-7 py-3 text-sm font-medium text-background transition hover:bg-foreground"
@@ -32,6 +32,12 @@ export default function Hero() {
           className="rounded-full border border-border px-7 py-3 text-sm font-medium text-foreground transition hover:border-muted hover:bg-card"
         >
           Setup Guide
+        </a>
+        <a
+          href="/guide"
+          className="rounded-full border border-accent/40 px-7 py-3 text-sm font-medium text-accent transition hover:border-accent hover:bg-accent/[0.06]"
+        >
+          Vibe Coder&apos;s Guide
         </a>
       </div>
       {/* Scroll hint */}
