@@ -19,7 +19,7 @@ export default function Nav() {
     <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-3">
         <a href="#" className="font-mono text-sm font-bold tracking-tight text-accent">
-          EAS × Claude
+          EUR × Claude
         </a>
         {/* Desktop */}
         <div className="hidden gap-6 md:flex">
