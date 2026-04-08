@@ -4,7 +4,7 @@ export default function BeforeEvent() {
       <div className="rounded-2xl border border-accent/20 bg-accent/[0.03] p-10">
         <h2 className="mb-3 font-serif text-2xl font-semibold">Before the Event</h2>
         <p className="mb-8 text-muted">
-          Do these two things before Thursday — it saves you 30+ minutes at the venue.
+          Do these four things before Thursday — it saves you 30+ minutes at the venue.
         </p>
         <div className="grid gap-6 md:grid-cols-2">
           <div className="rounded-xl border border-border bg-card p-6">
@@ -27,6 +27,40 @@ export default function BeforeEvent() {
           <div className="rounded-xl border border-border bg-card p-6">
             <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-full bg-accent/15 text-sm font-semibold text-accent">
               2
+            </div>
+            <h3 className="mb-2 font-semibold">Create a GitHub account</h3>
+            <p className="text-sm leading-relaxed text-muted">
+              GitHub stores your code so you never lose it. Sign up for a free account — you&apos;ll use it to save and share your project.
+            </p>
+            <a
+              href="https://github.com/signup"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-block rounded-full border border-border px-5 py-2 text-sm font-medium text-foreground transition hover:border-muted hover:bg-card-hover"
+            >
+              Sign up for GitHub
+            </a>
+          </div>
+          <div className="rounded-xl border border-border bg-card p-6">
+            <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-full bg-accent/15 text-sm font-semibold text-accent">
+              3
+            </div>
+            <h3 className="mb-2 font-semibold">Create a Vercel account</h3>
+            <p className="text-sm leading-relaxed text-muted">
+              Vercel deploys your project to a live URL anyone can visit. Sign up with your GitHub account for the smoothest experience.
+            </p>
+            <a
+              href="https://vercel.com/signup"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-block rounded-full border border-border px-5 py-2 text-sm font-medium text-foreground transition hover:border-muted hover:bg-card-hover"
+            >
+              Sign up for Vercel
+            </a>
+          </div>
+          <div className="rounded-xl border border-border bg-card p-6">
+            <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-full bg-accent/15 text-sm font-semibold text-accent">
+              4
             </div>
             <h3 className="mb-2 font-semibold">Install your tools</h3>
             <p className="text-sm leading-relaxed text-muted">

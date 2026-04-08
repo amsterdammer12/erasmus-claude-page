@@ -1,41 +1,52 @@
+import {
+  ExpenseIcon,
+  NotesIcon,
+  HabitIcon,
+  PortfolioIcon,
+  EventIcon,
+  EmailIcon,
+  CourseIcon,
+  DocumentIcon,
+} from "./Icons";
+
 const ideas = [
   {
-    emoji: "\uD83D\uDCB0",
+    icon: ExpenseIcon,
     title: "Expense Splitter",
     feature: "Add expenses → see who owes who",
   },
   {
-    emoji: "\uD83D\uDCDD",
+    icon: NotesIcon,
     title: "Meeting Notes",
     feature: "Paste text → get structured summary",
   },
   {
-    emoji: "\uD83C\uDFAF",
+    icon: HabitIcon,
     title: "Habit Tracker",
     feature: "Check off habits → see today's streak",
   },
   {
-    emoji: "\uD83C\uDFA8",
+    icon: PortfolioIcon,
     title: "Portfolio Site",
     feature: "Project cards with your work",
   },
   {
-    emoji: "\uD83C\uDF89",
+    icon: EventIcon,
     title: "Event RSVP",
     feature: "Create event → share RSVP link",
   },
   {
-    emoji: "\uD83D\uDCE7",
+    icon: EmailIcon,
     title: "Email Drafter",
     feature: "Describe situation → get 3 draft options",
   },
   {
-    emoji: "\uD83D\uDCDA",
+    icon: CourseIcon,
     title: "Course Reviews",
     feature: "Submit and browse course reviews",
   },
   {
-    emoji: "\uD83E\uDD16",
+    icon: DocumentIcon,
     title: "Document Q&A",
     feature: "Upload PDF → ask questions about it",
   },
@@ -56,7 +67,7 @@ export default function ProjectIdeas() {
             key={idea.title}
             className="rounded-2xl border border-border bg-card p-6 transition hover:border-muted/50 hover:bg-card-hover"
           >
-            <span className="mb-4 block text-3xl">{idea.emoji}</span>
+            <idea.icon className="mb-4 text-accent" />
             <h3 className="mb-1.5 font-semibold">{idea.title}</h3>
             <p className="text-sm leading-relaxed text-muted">{idea.feature}</p>
           </div>
