@@ -54,6 +54,8 @@ export default function FAQ() {
           <button
             key={i}
             onClick={() => setOpen(open === i ? null : i)}
+            aria-expanded={open === i}
+            aria-controls={`faq-answer-${i}`}
             className="w-full rounded-xl border border-border bg-card p-5 text-left transition hover:border-muted/50"
           >
             <div className="flex items-center justify-between gap-4">
@@ -64,13 +66,14 @@ export default function FAQ() {
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.5"
+                aria-hidden="true"
                 className={`shrink-0 text-muted transition-transform ${open === i ? "rotate-45" : ""}`}
               >
                 <path d="M8 3v10M3 8h10" />
               </svg>
             </div>
             {open === i && (
-              <p className="mt-3 text-sm leading-relaxed text-muted">{faq.a}</p>
+              <p id={`faq-answer-${i}`} className="mt-3 text-sm leading-relaxed text-muted">{faq.a}</p>
             )}
           </button>
         ))}

@@ -22,6 +22,20 @@ export const metadata: Metadata = {
   title: "Erasmus AI Society x Claude Hackathon",
   description:
     "Choose your track, set up your tools, and build something amazing. April 9, 2026 at Erasmus University Rotterdam.",
+  openGraph: {
+    title: "Erasmus AI Society x Claude Hackathon",
+    description:
+      "Choose your track, set up your tools, and build something amazing. April 9, 2026 at Erasmus University Rotterdam.",
+    type: "website",
+    locale: "en_US",
+    siteName: "Erasmus AI Society x Claude Hackathon",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Erasmus AI Society x Claude Hackathon",
+    description:
+      "Choose your track, set up your tools, and build something amazing. April 9, 2026 at Erasmus University Rotterdam.",
+  },
 };
 
 export default function RootLayout({

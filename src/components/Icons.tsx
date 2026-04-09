@@ -7,6 +7,7 @@ const defaultProps = {
   strokeLinecap: "round" as const,
   strokeLinejoin: "round" as const,
   viewBox: "0 0 24 24",
+  "aria-hidden": true as const,
 };
 
 export function ExpenseIcon({ className }: { className?: string }) {

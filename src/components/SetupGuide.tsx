@@ -5,10 +5,22 @@ import { useState, useEffect } from "react";
 function CopyButton({ text }: { text: string }) {
   const [copied, setCopied] = useState(false);
 
-  const copy = () => {
-    navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Fallback: select text for manual copy
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
   };
 
   return (
@@ -94,9 +106,12 @@ const tabs = [
         <Step n={4} title="Connect your Anthropic API key">
           <ol className="list-inside list-decimal space-y-1.5">
             <li>Cursor Settings (gear icon) → Models → Anthropic API Key</li>
-            <li>Paste the key you received</li>
+            <li>Paste the key you received from the credits redemption</li>
             <li>Select &quot;Claude Sonnet 4.6&quot; as your model</li>
           </ol>
+          <p className="mt-3 text-xs text-red">
+            Never share your API key or paste it in chat / commit it to GitHub.
+          </p>
         </Step>
         <Step n={5} title="Install Node.js">
           <p>
@@ -165,28 +180,69 @@ Esc                    Cancel`}
           <CodeBlock code="node --version" lang="terminal" />
         </Step>
         <Step n={5} title="Set your API key">
+          <p className="mb-2">
+            Create a file called <code>.env.local</code> in your project folder and add your key:
+          </p>
+          <CodeBlock code='ANTHROPIC_API_KEY=sk-ant-your-key-here' lang=".env.local" />
+          <p className="mt-4 mb-2">
+            Or set it in your terminal session:
+          </p>
           <p className="mb-1">macOS / Linux:</p>
           <CodeBlock code='export ANTHROPIC_API_KEY="sk-ant-your-key-here"' lang="bash" />
           <p className="mb-1 mt-4">Windows PowerShell:</p>
           <CodeBlock code='$env:ANTHROPIC_API_KEY="sk-ant-your-key-here"' lang="powershell" />
+          <p className="mt-3 text-xs text-red">
+            Never share your API key or paste it in chat / commit it to GitHub.
+          </p>
         </Step>
         <Step n={6} title="Start Claude Code">
           <CodeBlock code="claude" lang="terminal" />
           <p>Log in via browser when prompted.</p>
         </Step>
         <div className="mt-10 rounded-xl border border-border bg-card p-6">
-          <h4 className="mb-4 font-semibold">Quick Reference</h4>
+          <h4 className="mb-4 font-semibold">Claude Code Commands</h4>
           <CodeBlock
             code={`claude                  Start AI
 /compact                Compress history
 /model                  Switch model
 /help                   All commands
-exit                    Leave
-
+exit                    Leave`}
+          />
+        </div>
+        <div className="mt-6 rounded-xl border border-border bg-card p-6">
+          <h4 className="mb-4 font-semibold">Terminal Cheat Sheet</h4>
+          <CodeBlock
+            code={`# Navigation
 pwd                     Where am I?
 ls                      What's here?
+ls -la                  Show all files (including hidden like .env.local)
 cd folder               Go into folder
-mkdir name              Create folder`}
+cd ..                   Go up one folder
+cd ~                    Go to home directory
+
+# Files & folders
+mkdir name              Create folder
+touch file.txt          Create empty file
+cp file.txt copy.txt    Copy a file
+mv old.txt new.txt      Rename / move a file
+rm file.txt             Delete a file
+cat file.txt            Show file contents
+
+# Show hidden files in Finder (macOS)
+# Press Cmd + Shift + .
+
+# Project commands
+npm install             Install dependencies
+npm run dev             Start dev server
+npm run build           Build for production
+npx vercel              Deploy to Vercel
+
+# Git basics
+git init                Start tracking a project
+git add .               Stage all changes
+git commit -m "msg"     Save a snapshot
+git push                Upload to GitHub
+git checkout .          Undo all changes since last commit`}
           />
         </div>
       </>
